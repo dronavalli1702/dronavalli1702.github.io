@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bhavana Dronavalli - Data Analytics Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 60px 20px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        h1 {
+            font-size: 3em;
+            color: #667eea;
+            margin-bottom: 10px;
+            animation: fadeIn 1s ease-in;
+        }
+        
+        .tagline {
+            font-size: 1.3em;
+            color: #666;
+            margin-bottom: 20px;
+        }
+        
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        
+        .contact-links a {
+            padding: 10px 20px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .contact-links a:hover {
+            background: #764ba2;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        
+        section {
+            background: white;
+            padding: 40px;
+            margin-bottom: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: slideUp 0.8s ease-out;
+        }
+        
+        h2 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 25px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        .about-content {
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: #555;
+        }
+        
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .skill-category {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            border-radius: 15px;
+            color: white;
+        }
+        
+        .skill-category h3 {
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+        
+        .skill-category ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .skill-category li {
+            padding: 5px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .skill-category li:before {
+            content: "▹";
+            position: absolute;
+            left: 0;
+            color: #fff;
+        }
+        
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+        
+        .project-card {
+            border: 2px solid #667eea;
+            border-radius: 15px;
+            padding: 25px;
+            transition: all 0.3s ease;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+        
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.3);
+        }
+        
+        .project-card h3 {
+            color: #667eea;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+        
+        .project-card p {
+            color: #555;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        
+        .tech-tag {
+            background: #667eea;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+        }
+        
+        .project-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .project-links a {
+            padding: 10px 20px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .project-links a:hover {
+            background: #764ba2;
+        }
+        
+        .experience-item {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            border-radius: 8px;
+        }
+        
+        .experience-item h3 {
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+        
+        .experience-item .company {
+            color: #764ba2;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .experience-item .date {
+            color: #999;
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+        
+        .experience-item ul {
+            margin-left: 20px;
+        }
+        
+        .experience-item li {
+            margin-bottom: 8px;
+            color: #555;
+        }
+        
+        .certifications-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .cert-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+        }
+        
+        .cert-card h4 {
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        
+        .cert-card p {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            margin-top: 30px;
+            color: #666;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+            
+            .projects-grid,
+            .skills-grid,
+            .certifications-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Bhavana Dronavalli</h1>
+            <p class="tagline">Data Analytics | Machine Learning | Software Development</p>
+            <p style="color: #666; margin: 10px 0;">B.Tech Computer Science Engineering | VIT Amaravathi | CGPA: 8.42</p>
+            
+            <div class="contact-links">
+                <a href="mailto:bhavanadronavalli17@gmail.com">✉️ Email</a>
+                <a href="https://linkedin.com/in/bhavana-dronavalli" target="_blank">💼 LinkedIn</a>
+                <a href="https://github.com/dronavalli1702" target="_blank">💻 GitHub</a>
+                <a href="tel:+919523599449">📱 +91 9523599449</a>
+            </div>
+        </header>
+
+        <section id="about">
+            <h2>About Me</h2>
+            <div class="about-content">
+                <p>👋 Hello! I'm a passionate final-year B.Tech Computer Science student with a strong focus on data analytics, machine learning, and software development. I thrive on transforming raw data into actionable insights and building intelligent systems that drive business impact.</p>
+                <br>
+                <p>💡 With hands-on experience from my internship at Indian Oil Corporation Limited and multiple technical projects, I've developed expertise in Python, SQL, machine learning algorithms, and data visualization tools. I'm particularly interested in predictive modeling, customer analytics, and building end-to-end data solutions.</p>
+                <br>
+                <p>🚀 I'm eager to leverage my technical skills and analytical mindset to contribute to innovative data-driven projects and continue growing as a data professional.</p>
+            </div>
+        </section>
+
+        <section id="skills">
+            <h2>Technical Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3>Programming</h3>
+                    <ul>
+                        <li>Python</li>
+                        <li>SQL</li>
+                        <li>Java</li>
+                        <li>R</li>
+                    </ul>
+                </div>
+                
+                <div class="skill-category">
+                    <h3>Data Analytics & ML</h3>
+                    <ul>
+                        <li>Pandas, NumPy</li>
+                        <li>Scikit-learn</li>
+                        <li>Random Forest</li>
+                        <li>K-means Clustering</li>
+                        <li>Predictive Modeling</li>
+                    </ul>
+                </div>
+                
+                <div class="skill-category">
+                    <h3>Visualization</h3>
+                    <ul>
+                        <li>Power BI</li>
+                        <li>Tableau</li>
+                        <li>Matplotlib</li>
+                        <li>Seaborn</li>
+                    </ul>
+                </div>
+                
+                <div class="skill-category">
+                    <h3>Database & Cloud</h3>
+                    <ul>
+                        <li>SQL, SQLite</li>
+                        <li>Oracle Database</li>
+                        <li>AWS</li>
+                        <li>Oracle Cloud (OCI)</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects">
+            <h2>Featured Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <h3>🛒 E-Commerce Sales Analytics</h3>
+                    <p>Comprehensive analytics platform with ML-powered revenue prediction and customer segmentation, processing 10,000+ transactions with 95%+ accuracy.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Pandas</span>
+                        <span class="tech-tag">Scikit-learn</span>
+                        <span class="tech-tag">SQLite</span>
+                        <span class="tech-tag">Random Forest</span>
+                    </div>
+                    <p><strong>Key Features:</strong></p>
+                    <ul style="margin-left: 20px; color: #555;">
+                        <li>RFM customer segmentation (4 segments)</li>
+                        <li>95%+ ML prediction accuracy</li>
+                        <li>6-panel interactive dashboard</li>
+                        <li>Automated ETL pipelines</li>
+                    </ul>
+                    <div class="project-links">
+                        <a href="https://github.com/dronavalli1702/ecommerce-sales-analytics" target="_blank">View Code</a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <h3>👥 HR Analytics Dashboard</h3>
+                    <p>Employee attrition prediction system analyzing 2,000+ records with 85%+ accuracy using multiple ML algorithms and comprehensive visualization.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Scikit-learn</span>
+                        <span class="tech-tag">Seaborn</span>
+                        <span class="tech-tag">Random Forest</span>
+                        <span class="tech-tag">Gradient Boosting</span>
+                    </div>
+                    <p><strong>Key Features:</strong></p>
+                    <ul style="margin-left: 20px; color: #555;">
+                        <li>85%+ prediction accuracy</li>
+                        <li>12-panel analytics dashboard</li>
+                        <li>3 ML models comparison</li>
+                        <li>Automated risk reports</li>
+                    </ul>
+                    <div class="project-links">
+                        <a href="https://github.com/dronavalli1702/hr-analytics-dashboard" target="_blank">View Code</a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <h3>📊 Customer Trends Dashboard</h3>
+                    <p>Business intelligence solution integrating Python, SQL, and Power BI to analyze consumer behavior and guide strategic decisions.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">SQL</span>
+                        <span class="tech-tag">Power BI</span>
+                        <span class="tech-tag">ETL</span>
+                    </div>
+                    <p><strong>Key Features:</strong></p>
+                    <ul style="margin-left: 20px; color: #555;">
+                        <li>Real-time KPI tracking</li>
+                        <li>Optimized database schemas</li>
+                        <li>Trend analysis</li>
+                        <li>Strategic insights</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="experience">
+            <h2>Professional Experience</h2>
+            <div class="experience-item">
+                <h3>Industrial Trainee - Data Analytics & Technology</h3>
+                <p class="company">Indian Oil Corporation Limited, Hyderabad</p>
+                <p class="date">June 2023 - August 2023</p>
+                <ul>
+                    <li>Collaborated with 50+ stakeholders delivering data-driven solutions</li>
+                    <li>Engineered automated Python/SQL pipelines reducing processing time by 40%</li>
+                    <li>Achieved 99% data accuracy through rigorous validation protocols</li>
+                    <li>Deployed Power BI dashboards improving reporting efficiency by 35%</li>
+                    <li>Applied agile methodologies managing multiple concurrent projects</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="certifications">
+            <h2>Certifications</h2>
+            <div class="certifications-grid">
+                <div class="cert-card">
+                    <h4>📊 Data Analytics Essentials</h4>
+                    <p>IBM / Credly</p>
+                </div>
+                <div class="cert-card">
+                    <h4>🗄️ Databases and SQL for Data Science</h4>
+                    <p>IBM / Credly</p>
+                </div>
+                <div class="cert-card">
+                    <h4>☁️ AWS Academy Graduate</h4>
+                    <p>Cloud Foundations</p>
+                </div>
+                <div class="cert-card">
+                    <h4>🤖 OCI Generative AI Professional</h4>
+                    <p>Oracle Cloud Infrastructure 2025</p>
+                </div>
+                <div class="cert-card">
+                    <h4>📈 Six Sigma Tools</h4>
+                    <p>Define and Measure</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="education">
+            <h2>Education</h2>
+            <div class="experience-item">
+                <h3>B.Tech in Computer Science Engineering</h3>
+                <p class="company">Vellore Institute of Technology - Amaravathi</p>
+                <p class="date">Expected: May 2026 | CGPA: 8.42/10.0 (84.2%)</p>
+                <p style="color: #555; margin-top: 10px;"><strong>Relevant Coursework:</strong> Python Programming, Database Management Systems, Artificial Intelligence, Requirements Engineering Management</p>
+                <p style="color: #555; margin-top: 5px;"><strong>Academic Status:</strong> No active backlogs</p>
+            </div>
+        </section>
+
+        <footer>
+            <p><strong>Let's Connect!</strong></p>
+            <p>I'm always open to discussing data analytics projects, collaboration opportunities, or just chatting about technology.</p>
+            <p style="margin-top: 10px;">📧 bhavanadronavalli17@gmail.com | 📱 +91 9523599449</p>
+            <p style="margin-top: 15px; font-size: 0.9em; color: #999;">© 2024 Bhavana Dronavalli. All rights reserved.</p>
+        </footer>
+    </div>
+</body>
+</html>
